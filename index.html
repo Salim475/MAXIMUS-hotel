@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Maximus Hotel Ikeja – Luxury & style in Lagos</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Inter", sans-serif; background: #faf9f7; color: #1e2a2f; line-height: 1.4; scroll-behavior: smooth; }
+    /* sticky booking bar - desktop version */
+    .booking-sticky { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); box-shadow: 0 8px 20px -6px rgba(0,20,30,0.12); padding: 0.8rem 2rem; border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .booking-grid { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; justify-content: space-between; }
+    .booking-fields { display: flex; flex-wrap: wrap; gap: 1rem 1.8rem; align-items: center; }
+    .field-group { display: flex; align-items: center; gap: 0.5rem; background: #f2f0ed; padding: 0.4rem 1rem 0.4rem 1.2rem; border-radius: 60px; font-size: 0.9rem; font-weight: 500; }
+    .field-group i { color: #b7935a; font-size: 1rem; }
+    .field-group input, .field-group select { background: transparent; border: none; font-weight: 500; color: #1e2a2f; outline: none; font-family: 'Inter', sans-serif; width: auto; }
+    .field-group input { width: 110px; }
+    .discount-code { border: 1px dashed #b7935a; background: #faf5eb; }
+    .btn { background: #b7935a; border: none; color: white; font-weight: 600; padding: 0.7rem 2rem; border-radius: 40px; font-size: 0.95rem; cursor: pointer; transition: 0.25s; box-shadow: 0 6px 16px rgba(183,147,90,0.2); letter-spacing: 0.3px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .btn:hover { background: #9e7e4b; transform: scale(1.02); box-shadow: 0 12px 24px rgba(183,147,90,0.3); }
+    .btn-outline-light { background: transparent; border: 1.5px solid white; box-shadow: none; color: white; }
+    .btn-outline-light:hover { background: white; color: #1e2a2f; }
+    /* layout */
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 2rem; }
+    section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+    h2 { font-size: 2.5rem; margin-bottom: 1.5rem; position: relative; display: inline-block; }
+    h2:after { content: ''; display: block; width: 70px; height: 4px; background: #b7935a; margin-top: 0.5rem; }
+    /* hero */
+    .hero { min-height: 600px; height: 90vh; max-height: 800px; background: linear-gradient(85deg, #0f1a1f 0%, #1f2e36 40%, rgba(0,0,0,0.3) 80%), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; display: flex; align-items: center; color: white; position: relative; }
+    .hero-content { max-width: 1400px; margin: 0 auto; padding: 0 2rem; width: 100%; }
+    .hero h1 { font-size: clamp(2.4rem, 10vw, 5.5rem); line-height: 1.1; margin-bottom: 1rem; text-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+    .hero p { font-size: 1.3rem; max-width: 620px; margin-bottom: 2rem; opacity: 0.95; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    /* cards, grids */
+    .grid-3, .grid-4, .grid-2 { display: grid; gap: 1.5rem; }
+    .grid-3 { grid-template-columns: repeat(3,1fr); }
+    .grid-4 { grid-template-columns: repeat(4,1fr); }
+    .grid-2 { grid-template-columns: repeat(2,1fr); }
+    .card { background: white; border-radius: 28px; overflow: hidden; box-shadow: 0 12px 30px -8px rgba(0,20,30,0.12); transition: 0.25s ease; height: 100%; display: flex; flex-direction: column; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 30px 40px -12px rgba(0,20,30,0.22); }
+    .card-img { height: 200px; background-size: cover; background-position: center; position: relative; flex-shrink: 0; }
+    .card-content { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .badge { background: #b7935a; color: white; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.8rem; font-weight: 600; display: inline-block; margin-bottom: 0.8rem; width: fit-content; }
+    .amenity-icon { width: 48px; height: 48px; background: #f2ede5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #b7935a; font-size: 1.6rem; margin: 0 auto 1rem; }
+    /* room explorer / comparison style */
+    .room-features { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; font-size: 0.9rem; color: #3f4d55; }
+    .room-features span i { color: #b7935a; width: 20px; }
+    .price { font-weight: 700; font-size: 1.6rem; color: #1e2a2f; }
+    .price small { font-weight: 400; font-size: 0.9rem; color: #5b6f7c; }
+    /* dining */
+    .dish-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.02); height: 100%; }
+    .dish-card img { width: 100%; height: 200px; object-fit: cover; }
+    .dish-info { padding: 1.2rem; }
+    /* gallery filter */
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+    .filter-btn { background: transparent; border: 1px solid #cfcfcf; padding: 0.5rem 1.5rem; border-radius: 60px; font-weight: 500; cursor: pointer; transition: 0.2s; font-size: 0.95rem; }
+    .filter-btn.active, .filter-btn:hover { background: #b7935a; border-color: #b7935a; color: white; }
+    .lightbox-img { border-radius: 24px; width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: 0.25s; cursor: pointer; }
+    /* reviews */
+    .rating-summary { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .big-star { font-size: 3.2rem; color: #f4b740; }
+    /* footer / cta */
+    .cta-banner { background: linear-gradient(100deg, #16242c 0%, #1f313a 100%), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop'); background-blend-mode: overlay; background-size: cover; border-radius: 36px; padding: 3rem 2rem; color: white; margin: 4rem 0; text-align: center; }
+    .cta-banner h2 { font-size: 2.2rem; color: white; }
+    .cta-banner h2:after { margin-left: auto; margin-right: auto; }
+    /* map placeholder */
+    .map-placeholder { background: #d9d2c7; height: 250px; border-radius: 36px; display: flex; align-items: center; justify-content: center; color: #333; font-weight: 500; flex-direction: column; gap: 1rem; padding: 1rem; }
+    /* floating whatsapp */
+    .whatsapp-float { position: fixed; bottom: 90px; right: 20px; background: #25d366; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; box-shadow: 0 10px 20px rgba(37,211,102,0.3); z-index: 55; transition: 0.2s; text-decoration: none; }
+    .whatsapp-float:hover { transform: scale(1.1); background: #20b859; }
+
+    /* ========== NAV / HAMBURGER (mobile & tablet only) ========== */
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 60; border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; color: #1e2a2f; white-space: nowrap; }
+    .logo span { color: #b7935a; }
+
+    /* desktop navigation (hidden on mobile/tablet) */
+    .desktop-nav { display: flex; gap: 2.5rem; font-weight: 500; }
+    .desktop-nav a { text-decoration: none; color: #1e2a2f; transition: 0.2s; cursor: pointer; white-space: nowrap; }
+    .desktop-nav a:hover { color: #b7935a; }
+
+    /* hamburger icon - hidden on desktop */
+    .hamburger-icon { display: none; font-size: 2rem; cursor: pointer; color: #1e2a2f; z-index: 70; background: transparent; border: none; }
+
+    /* mobile sidebar menu (off-canvas) */
+    .mobile-menu { position: fixed; top: 0; right: -280px; width: 260px; height: 100vh; background: white; box-shadow: -10px 0 30px rgba(0,0,0,0.1); z-index: 65; transition: right 0.3s ease; padding: 6rem 1.5rem 2rem; display: flex; flex-direction: column; gap: 2rem; }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a { text-decoration: none; color: #1e2a2f; font-size: 1.4rem; font-weight: 500; padding: 0.5rem 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 1rem; }
+    .mobile-menu a i { width: 28px; color: #b7935a; }
+    .mobile-menu .close-btn { position: absolute; top: 1.2rem; left: 1.2rem; font-size: 2.2rem; background: none; border: none; cursor: pointer; color: #333; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 62; display: none; }
+    .overlay.active { display: block; }
+
+    /* tablet & mobile styles */
+    @media (max-width: 1000px) {
+      .desktop-nav { display: none; }  /* hide desktop links */
+      .hamburger-icon { display: block; }  /* show hamburger */
+      .navbar { padding: 0.8rem 1.2rem; }
+    }
+
+    /* rest of responsive */
+    @media (max-width: 900px) and (min-width: 701px) {
+      .grid-4 { grid-template-columns: repeat(3,1fr); }
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 1.5rem 1.2rem; }
+      h2 { font-size: 2rem; }
+      .hero { min-height: 550px; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero p { font-size: 1.2rem; }
+      .hero-buttons .btn { width: 100%; justify-content: center; }
+      .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; gap: 1.2rem; }
+      .booking-sticky { display: none; } /* hide desktop booking bar */
+      /* mobile sticky action bar */
+      .mobile-sticky { display: flex; position: fixed; bottom: 0; left: 0; width: 100%; background: white; box-shadow: 0 -6px 20px rgba(0,0,0,0.15); padding: 0.7rem 1rem; z-index: 100; gap: 0.5rem; justify-content: space-around; border-radius: 30px 30px 0 0; backdrop-filter: blur(10px); background: rgba(255,255,255,0.98); }
+      .mobile-sticky a { background: #b7935a; color: white; padding: 0.7rem 1rem; border-radius: 40px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex: 1; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(183,147,90,0.3); }
+      .mobile-sticky i { font-size: 1.1rem; }
+      .whatsapp-float { bottom: 90px; right: 15px; width: 52px; height: 52px; font-size: 1.9rem; }
+      .card-content { padding: 1.2rem; }
+      .btn { width: 100%; justify-content: center; padding: 0.9rem; }
+      .filter-buttons { justify-content: center; }
+      .cta-banner { padding: 2rem 1.2rem; }
+      .cta-banner h2 { font-size: 1.8rem; }
+      .cta-banner div { flex-direction: column; gap: 0.8rem; }
+      .grid-2 { gap: 2rem; }
+      form input, form textarea { font-size: 16px; }
+      .map-placeholder { height: 200px; }
+      .rating-summary { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
+    @media (max-width: 400px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+    }
+    .filter-btn, .btn, .mobile-menu a, .mobile-sticky a { -webkit-tap-highlight-color: transparent; }
+    input, select, textarea { font-size: 16px; }
+    .mobile-sticky { display: none; } /* hidden by default, shown only under 700px */
+  </style>
+</head>
+<body>
+  <!-- floating whatsapp concierge -->
+  <a href="https://wa.me/234800000000?text=Hello%20Maximus%20Hotel%20Ikeja%2C%20I%20need%20assistance" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <!-- Navbar with hamburger (mobile/tablet only) -->
+  <nav class="navbar">
+    <div class="logo">MAXIMUS <span>IKEJA</span></div>
+    <!-- desktop links (hidden on tablet/mobile) -->
+    <div class="desktop-nav">
+      <a href="#home">Home</a>
+      <a href="#rooms-section">Rooms</a>
+      <a href="#dining-section">Dining</a>
+      <a href="#events-section">Events</a>
+      <a href="#contact-section">Contact</a>
+    </div>
+    <!-- hamburger button (visible only on tablet/mobile) -->
+    <button class="hamburger-icon" id="hamburgerBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- mobile off-canvas menu (Home, Rooms, Gallery, Contact, Book Now) -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" id="closeMenuBtn"><i class="fas fa-times"></i></button>
+    <a href="#home" class="menu-link"><i class="fas fa-home"></i> Home</a>
+    <a href="#rooms-section" class="menu-link"><i class="fas fa-bed"></i> Rooms</a>
+    <a href="#gallery-section" class="menu-link"><i class="fas fa-images"></i> Gallery</a>
+    <a href="#contact-section" class="menu-link"><i class="fas fa-phone-alt"></i> Contact</a>
+    <a href="#book-now" class="menu-link" id="bookNowLink"><i class="fas fa-calendar-check"></i> Book Now</a>
+  </div>
+  <!-- overlay for mobile menu -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- DESKTOP STICKY BOOKING (hidden on mobile) -->
+  <div class="booking-sticky">
+    <div class="booking-grid">
+      <div class="booking-fields">
+        <div class="field-group"><i class="fas fa-calendar-alt"></i><input type="text" placeholder="Check-in" value="15 Apr 2025"></div>
+        <div class="field-group"><i class="fas fa-calendar-alt"></i><input type="text" placeholder="Check-out" value="18 Apr 2025"></div>
+        <div class="field-group"><i class="fas fa-user"></i><select><option>2 Adults · 1 Room</option><option>4 Adults · 2 Rooms</option></select></div>
+        <div class="field-group discount-code"><i class="fas fa-tag"></i><input type="text" placeholder="Promo code"></div>
+      </div>
+      <button class="btn">CHECK AVAILABILITY <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- HERO SECTION with anchor home -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Experience Comfort <br>and Style in Ikeja</h1>
+      <p>Discover modern hospitality, stylish rooms, and premium service at Maximus Hotel Ikeja.</p>
+      <div class="hero-buttons">
+        <button class="btn">Book Now</button>
+        <button class="btn btn-outline-light">Check Availability</button>
+        <button class="btn btn-outline-light"><i class="fas fa-phone-alt"></i> Call Hotel</button>
+        <button class="btn btn-outline-light"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- ROOMS & SUITES -->
+    <section data-scroll id="rooms-section">
+      <h2>Rooms & Suites</h2>
+      <div class="grid-3">
+        <!-- room card 1 -->
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=2070&auto=format&fit=crop');"></div>
+          <div class="card-content">
+            <span class="badge">BESTSELLER</span>
+            <h3>Deluxe King Room</h3>
+            <div class="room-features"><span><i class="fas fa-user-friends"></i> 2 guests</span> <span><i class="fas fa-wifi"></i> Free WiFi</span> <span><i class="fas fa-city"></i> 40 m²</span></div>
+            <p><i class="fas fa-check-circle" style="color:#b7935a;"></i> Rain shower, 55" TV, safe</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0 1.2rem;">
+              <span class="price">₦145k <small>/night</small></span>
+              <span style="background:#e6f2e6; padding:0.3rem 1rem; border-radius:40px;">Available</span>
+            </div>
+            <button class="btn" style="margin-top: auto;">BOOK NOW</button>
+          </div>
+        </div>
+        <!-- room card 2 -->
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d577334ee?q=80&w=1974&auto=format&fit=crop');"></div>
+          <div class="card-content">
+            <h3>Executive Suite</h3>
+            <div class="room-features"><span><i class="fas fa-user-friends"></i> 3 guests</span> <span><i class="fas fa-bath"></i> Jacuzzi</span> <span><i class="fas fa-city"></i> 65 m²</span></div>
+            <p><i class="fas fa-check-circle" style="color:#b7935a;"></i> Private lounge, Nespresso</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0 1.2rem;">
+              <span class="price">₦280k <small>/night</small></span>
+              <span style="background:#ffe6e6; padding:0.3rem 1rem; border-radius:40px;">Only 2 left</span>
+            </div>
+            <button class="btn" style="margin-top: auto;">BOOK NOW</button>
+          </div>
+        </div>
+        <!-- room card 3 -->
+        <div class="card">
+          <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=2070&auto=format&fit=crop');"></div>
+          <div class="card-content">
+            <h3>Presidential Penthouse</h3>
+            <div class="room-features"><span><i class="fas fa-user-friends"></i> 4 guests</span> <span><i class="fas fa-utensils"></i> Private dining</span></div>
+            <p><i class="fas fa-check-circle" style="color:#b7935a;"></i> Terrace, butler service</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0 1.2rem;">
+              <span class="price">₦550k <small>/night</small></span>
+              <span style="background:#e6f2e6; padding:0.3rem 1rem; border-radius:40px;">Available</span>
+            </div>
+            <button class="btn" style="margin-top: auto;">BOOK NOW</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DINING SECTION -->
+    <section data-scroll id="dining-section">
+      <h2>Dining & Restaurant</h2>
+      <div class="grid-3">
+        <div class="dish-card"><img src="https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?q=80&w=2070&auto=format&fit=crop" alt="Grilled fish"><div class="dish-info"><h4>Grilled Sea Bass</h4><p>with citrus & herbs</p></div></div>
+        <div class="dish-card"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=2070&auto=format&fit=crop" alt="Isiewu"><div class="dish-info"><h4>Isiewu (Spicy goat head)</h4><p>traditional deluxe</p></div></div>
+        <div class="dish-card"><img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?q=80&w=1976&auto=format&fit=crop" alt="smoothie"><div class="dish-info"><h4>Tropical Smoothies</h4><p>mango, pineapple, ginger</p></div></div>
+      </div>
+      <div style="text-align:center; margin-top:2rem"><button class="btn">RESERVE A TABLE</button></div>
+    </section>
+
+    <!-- AMENITIES CARDS -->
+    <section data-scroll>
+      <h2>Premium Amenities</h2>
+      <div class="grid-4">
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-swimming-pool"></i></div><h4>Infinity Pool</h4><p>open 6am-10pm</p></div>
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-dumbbell"></i></div><h4>Fitness Centre</h4><p>Technogym®</p></div>
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-wifi"></i></div><h4>Ultra-fast WiFi</h4><p>500 Mbps</p></div>
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-car"></i></div><h4>Airport pickup</h4><p>upon request</p></div>
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-tshirt"></i></div><h4>Laundry</h4><p>same-day</p></div>
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-cocktail"></i></div><h4>Sky Bar</h4><p>rooftop lounge</p></div>
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-utensils"></i></div><h4>Breakfast buffet</h4><p>6.30–11am</p></div>
+        <div class="card" style="padding:1.5rem 1rem; text-align:center"><div class="amenity-icon"><i class="fas fa-spa"></i></div><h4>Concierge</h4><p>24/7</p></div>
+      </div>
+    </section>
+
+    <!-- GUEST EXPERIENCE / WHY STAY -->
+    <section data-scroll class="grid-2" style="align-items:center">
+      <div><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?q=80&w=2071&auto=format&fit=crop" style="width:100%; border-radius:24px;" alt="lobby"></div>
+      <div><h2>Why Stay With Us</h2><p style="font-size:1.2rem; margin-bottom:1.2rem;"><i class="fas fa-star" style="color:#b7935a;"></i> Luxury rooms with african-inspired design.</p><p style="font-size:1.2rem; margin-bottom:1.2rem;"><i class="fas fa-map-pin" style="color:#b7935a;"></i> Prime Ikeja CBD – 5 mins from airport.</p><p style="font-size:1.2rem;"><i class="fas fa-smile" style="color:#b7935a;"></i> 24/7 friendly service & warm hospitality.</p></div>
+    </section>
+
+    <!-- GALLERY section with id for hamburger link -->
+    <section data-scroll id="gallery-section">
+      <h2>Moments at Maximus</h2>
+      <div class="filter-buttons"><span class="filter-btn active">All</span><span class="filter-btn">Rooms</span><span class="filter-btn">Dining</span><span class="filter-btn">Events</span></div>
+      <div class="grid-3">
+        <img class="lightbox-img" src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=2070&auto=format&fit=crop" alt="room">
+        <img class="lightbox-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop" alt="pool">
+        <img class="lightbox-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="restaurant">
+      </div>
+    </section>
+
+    <!-- SPECIAL OFFERS -->
+    <section data-scroll>
+      <h2>Special Offers</h2>
+      <div class="grid-3">
+        <div class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1610642372632-03b745aec2df?q=80&w=2070&auto=format&fit=crop')"></div><div class="card-content"><h3>Weekend Escape</h3><p>30% off + late checkout</p><span class="price">₦102k <small>/night</small></span><button class="btn" style="margin-top:1rem;">Book now</button></div></div>
+        <div class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1522798514-97ceb8c4f1c8?q=80&w=1935&auto=format&fit=crop')"></div><div class="card-content"><h3>Business traveller</h3><p>Free airport transfer + meeting room</p><span class="price">₦195k <small>/night</small></span><button class="btn" style="margin-top:1rem;">Book now</button></div></div>
+        <div class="card"><div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=2070&auto=format&fit=crop')"></div><div class="card-content"><h3>Long stay (7+ nights)</h3><p>Complimentary dinner & spa credit</p><span class="price">₦130k <small>/night</small></span><button class="btn" style="margin-top:1rem;">Book now</button></div></div>
+      </div>
+    </section>
+
+    <!-- EVENTS & MEETINGS -->
+    <section data-scroll id="events-section">
+      <h2>Events & Meetings</h2>
+      <div class="grid-2">
+        <div class="card" style="padding:2rem"><i class="fas fa-chalkboard-teacher" style="font-size:3rem; color:#b7935a;"></i><h3>Conference hall</h3><p>Up to 200 pax, full A/V</p><button class="btn">Request quote</button></div>
+        <div class="card" style="padding:2rem"><i class="fas fa-glass-cheers" style="font-size:3rem; color:#b7935a;"></i><h3>Banquet & weddings</h3><p>Elegant ballroom, catering</p><button class="btn">Inquire</button></div>
+      </div>
+    </section>
+
+    <!-- LOCAL AREA + MAP -->
+    <section data-scroll>
+      <h2>Around Ikeja</h2>
+      <div class="grid-2">
+        <div><p><i class="fas fa-store"></i> Computer Village (5min)</p><p><i class="fas fa-utensils"></i> Alliance Française & restaurants</p><p><i class="fas fa-landmark"></i> Lagos State Secretariat</p></div>
+        <div class="map-placeholder"><i class="fas fa-map-marked-alt" style="font-size:3rem;"></i> <span>6.6018° N, 3.3515° E</span></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section data-scroll>
+      <div class="rating-summary"><span class="big-star">⭐ 3.8</span> <span style="font-size:1.8rem; font-weight:300;">from 1,014 reviews</span></div>
+      <div class="grid-3">
+        <div class="card" style="padding:1.5rem"><p><i class="fas fa-quote-left" style="color:#b7935a;"></i> Impeccable service and stylish rooms.</p><p>— Chidi E.</p></div>
+        <div class="card" style="padding:1.5rem"><p><i class="fas fa-quote-left" style="color:#b7935a;"></i> Best location in Ikeja, loved the rooftop.</p><p>— Amina K.</p></div>
+        <div class="card" style="padding:1.5rem"><p><i class="fas fa-quote-left" style="color:#b7935a;"></i> Very clean, great gym and breakfast.</p><p>— Femi A.</p></div>
+      </div>
+    </section>
+
+    <!-- LUXURY CTA BANNER (book now anchor) -->
+    <div class="cta-banner" data-scroll id="book-now">
+      <h2>Book Your Stay at Maximus Hotel Ikeja</h2>
+      <div style="display:flex; gap:1rem; margin-top:2rem; justify-content:center; flex-wrap:wrap;"><button class="btn">Book Now</button><button class="btn btn-outline-light">Check Availability</button><button class="btn btn-outline-light"><i class="fas fa-phone-alt"></i> Call</button></div>
+    </div>
+
+    <!-- CONTACT section -->
+    <section data-scroll id="contact-section">
+      <h2>Contact & Location</h2>
+      <div class="grid-2">
+        <div><p><i class="fas fa-map-pin"></i> 22 Isaac John Street, Ikeja GRA, Lagos</p><p><i class="fas fa-phone"></i> +234 800 123 4567</p><p><i class="fas fa-envelope"></i> reservations@maximusikeja.com</p></div>
+        <form style="display:flex; flex-direction:column; gap:1rem;"><input style="padding:1rem; border-radius:60px; border:1px solid #ccc;" placeholder="Name"><input placeholder="Phone" style="padding:1rem; border-radius:60px;"><input placeholder="Email" style="padding:1rem; border-radius:60px;"><textarea placeholder="Message" style="padding:1rem; border-radius:30px;"></textarea><button class="btn">Send message</button></form>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="grid-4" style="color:#adb9c2;">
+      <div><h4 style="color:white;">Maximus Ikeja</h4><p>Luxury redefined</p></div>
+      <div><h4 style="color:white;">Pages</h4>Home · Rooms · Dining · Events</div>
+      <div><h4 style="color:white;">Support</h4>Contact · Privacy · Terms</div>
+      <div><h4 style="color:white;">Social</h4><i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i> <i class="fab fa-linkedin"></i></div>
+    </div>
+    <div style="text-align:center; margin-top:3rem;">© 2025 Maximus Hotel Ikeja. All rights reserved.</div>
+  </footer>
+
+  <!-- MOBILE STICKY BAR (appears only under 700px) -->
+  <div class="mobile-sticky">
+    <a href="#"><i class="fas fa-calendar-check"></i> Book</a>
+    <a href="tel:+2348001234567"><i class="fas fa-phone-alt"></i> Call</a>
+    <a href="https://wa.me/234800000000"><i class="fab fa-whatsapp"></i> Chat</a>
+  </div>
+
+  <!-- hamburger menu javascript -->
+  <script>
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('overlay');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const menuLinks = document.querySelectorAll('.menu-link');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      overlay.classList.add('active');
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('active');
+    }
+
+    hamburger.addEventListener('click', openMenu);
+    closeMenuBtn.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    // close menu when any link is clicked (smooth scroll + close)
+    menuLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+        closeMenu();
+      });
+    });
+
+    // Scroll animation
+    const scrollElements = document.querySelectorAll('[data-scroll]');
+    const elementInView = (el, offset = 100) => {
+      const rect = el.getBoundingClientRect();
+      return (rect.top <= (window.innerHeight - offset));
+    };
+    const handleScroll = () => {
+      scrollElements.forEach(el => { if (elementInView(el, 120)) el.classList.add('scrolled'); });
+    };
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+  </script>
+</body>
+</html>
